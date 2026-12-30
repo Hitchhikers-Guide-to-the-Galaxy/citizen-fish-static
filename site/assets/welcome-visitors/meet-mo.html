@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>42 voices of Finsbury Park</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#113c3b;background:white;font:15px/1.3 system-ui,sans-serif}main{max-width:500px;margin:auto;background:#fbf5e7;border-radius:14px;overflow:hidden;container-type:inline-size}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{background:#103d3d;color:white;padding:10px 14px;font-size:12px;letter-spacing:.1em;font-weight:750}header span{color:#ffda66}
+.row{padding:14px 12px 5px;gap:12px;background:linear-gradient(165deg,#ffdb66 70%,#fbf5e7 70.3%)}
+#hero{width:37%;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 0 #153f3d24;aspect-ratio:1;object-fit:cover}
+blockquote{margin:0;background:white;border-radius:19px;flex:1;position:relative;padding:12px;font:italic 20px/1.17 Georgia,serif;font-size:clamp(16px,5.2cqw,23px)}
+blockquote:before{content:"";position:absolute;top:49%;left:-10px;border-right:12px solid white;border-block:9px solid transparent}
+nav{padding:9px 13px 12px;flex-wrap:wrap}h1{font: bold 23px/1.1 Georgia,serif;margin:0 0 3px}small{font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}button:focus-visible{outline:3px solid #a53316;outline-offset:2px}
+#walk{font-weight:700;background:#103d3d;color:white;border-radius:22px;padding:11px 15px;font-size:14px}
+#walk:hover{background:#19605a}.choose{padding:9px 13px 7px;border-top:1px dashed #aba996;font-size:14px}#shuffle{text-decoration:underline;text-underline-offset:3px;font-weight:bold;min-height:32px}
+#faces{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 12px 13px;gap:6px}
+#faces button{border-radius:50%;aspect-ratio:1;background:#dbd3bf;position:relative}
+#faces img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;border-radius:50%}
+#faces button[aria-pressed=true]{box-shadow:0 0 0 2px #ffdb66,0 0 0 4px #103d3d;z-index:1}
+#faces button:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #103d3d}
+@container(max-width:320px){#faces{gap:5px;padding:0 9px 12px}.row{padding:10px 8px 5px}#walk{padding:10px;font-size:13px}nav{padding:8px}h1{font-size:20px}}
+</style>
+<main><header>FINSBURY PARK <span id="number">32 / 42</span></header>
+<section aria-live="polite" aria-atomic="true"><div class="row"><img id="hero" alt="" width="180" style="height:auto" src="https://finsburypark.london.citizen.fish/assets/32-mo-hart/portrait.webp"><blockquote id="line">“Where should I collect a passenger who cannot walk far?”</blockquote></div>
+<nav><div><h1 id="person">Mo Hart</h1><small id="role">48 · taxi driver</small></div><button id="walk">Walk with Mo →</button></nav></section>
+<nav class="choose"><strong>Pick a face</strong><button id="shuffle">Surprise me ↻</button></nav>
+<div id="faces" role="group" aria-label="42 fictional citizens"></div></main>
+<script>
+const cast=[["01 Mina Kite", "01-mina-kite", "9 \u00b7 pupil", "\u201cWhere should I collect a passenger who cannot walk far?\u201d"], ["02 Ellis Moss", "02-ellis-moss", "11 \u00b7 young footballer", "\u201cCan we get to training without carrying the ball beside moving cars?\u201d"], ["03 Zara Finch", "03-zara-finch", "12 \u00b7 school librarian\u2019s helper", "\u201cI need a quiet meeting place where our group can count everyone.\u201d"], ["04 Theo Lane", "04-theo-lane", "13 \u00b7 skateboarder", "\u201cA smooth path would help me, but where should I get off and walk?\u201d"], ["05 Ida West", "05-ida-west", "14 \u00b7 young carer", "\u201cMy brother bolts when a bus hisses. A railing would give us time.\u201d"], ["06 Jay River", "06-jay-river", "10 \u00b7 nature club member", "\u201cCould we put signs with birds on them all the way to the pond?\u201d"], ["07 Suri Noon", "07-suri-noon", "15 \u00b7 student", "\u201cI want the walking route to feel safe after an evening class.\u201d"], ["08 Ben Vale", "08-ben-vale", "17 \u00b7 apprentice", "\u201cMissing one bus makes me late. How long will the new crossing take?\u201d"], ["09 Lina Patel", "09-lina-patel", "18 \u00b7 college student", "\u201cA sheltered place to wait would help when it rains.\u201d"], ["10 Reuben Pike", "10-reuben-pike", "19 \u00b7 delivery rider", "\u201cWhere can I stop my bike without blocking the pavement?\u201d"], ["11 Ayo Small", "11-ayo-small", "21 \u00b7 trainee teacher", "\u201cCould school groups try the route before we settle the plan?\u201d"], ["12 Liv Moon", "12-liv-moon", "25 \u00b7 bar worker", "\u201cI finish after midnight. Which exits will still be lit?\u201d"], ["13 Amir Fox", "13-amir-fox", "26 \u00b7 shared flat tenant", "\u201cI move often. A simple map would help me find the park entrances.\u201d"], ["14 Jo Birch", "14-jo-birch", "25 \u00b7 nursery worker", "\u201cWe need enough space to turn a double buggy around.\u201d"], ["15 Dev Clay", "15-dev-clay", "26 \u00b7 sound technician", "\u201cCould we check the noise below the railway bridge at rush hour?\u201d"], ["16 Kemi Lake", "16-kemi-lake", "27 \u00b7 community cook", "\u201cPeople carrying food boxes need somewhere to set them down.\u201d"], ["17 Tariq Bay", "17-tariq-bay", "28 \u00b7 market trader", "\u201cI need a loading slot that keeps the crossing clear.\u201d"], ["18 Mae Green", "18-mae-green", "29 \u00b7 cycle instructor", "\u201cCould we put a clear give-way line where paths meet?\u201d"], ["19 Hana King", "19-hana-king", "30 \u00b7 pharmacy assistant", "\u201cI see people double back for the wrong exit every day.\u201d"], ["20 Noel Reed", "20-noel-reed", "31 \u00b7 porter", "\u201cWhat will happen to the step-free route while work is under way?\u201d"], ["21 Etta Page", "21-etta-page", "32 \u00b7 parent on school leave", "\u201cCould the lights give small children time to cross at their own pace?\u201d"], ["22 Niko Bell", "22-niko-bell", "33 \u00b7 designer", "\u201cLet\u2019s mock up the signs at street level before ordering them.\u201d"], ["23 Clara Wood", "23-clara-wood", "34 \u00b7 dog walker", "\u201cWould a separate waiting space keep leads clear of wheels?\u201d"], ["24 Sam Bright", "24-sam-bright", "35 \u00b7 shift worker", "\u201cTraffic at five in the morning feels different. Can we look then?\u201d"], ["25 Faye Glen", "25-faye-glen", "36 \u00b7 care worker", "\u201cI need a bench between the station and the gardens for my client.\u201d"], ["26 Omar Hill", "26-omar-hill", "37 \u00b7 bus passenger", "\u201cIf the stop moves, how much farther is the interchange?\u201d"], ["27 Rosa Elm", "27-rosa-elm", "38 \u00b7 community interpreter", "\u201cCould we test the directions without relying on English words?\u201d"], ["28 Ken Grey", "28-ken-grey", "40 \u00b7 gardener", "\u201cWhat if new shade trees lift the paving in ten years?\u201d"], ["29 Nia Cole", "29-nia-cole", "42 \u00b7 housing organiser", "\u201cWho will fix a broken light after the first winter?\u201d"], ["30 Ivo Park", "30-ivo-park", "44 \u00b7 shopkeeper", "\u201cHow can we keep the entrance open during works?\u201d"], ["31 June Vale", "31-june-vale", "45 \u00b7 seamstress", "\u201cA dropped kerb would save me lifting my trolley.\u201d"], ["32 Mo Hart", "32-mo-hart", "48 \u00b7 taxi driver", "\u201cWhere should I collect a passenger who cannot walk far?\u201d"], ["33 Ana Dawn", "33-ana-dawn", "50 \u00b7 library volunteer", "\u201cCould we walk it together with people who use a cane?\u201d"], ["34 Peter Day", "34-peter-day", "52 \u00b7 rail commuter", "\u201cI\u2019d trade a few parking spaces for a less crowded exit.\u201d"], ["35 Dara Swift", "35-dara-swift", "55 \u00b7 music tutor", "\u201cI\u2019d like a landmark visible above a crowd after a concert.\u201d"], ["36 Luz Stone", "36-luz-stone", "58 \u00b7 local historian", "\u201cCan the old shop signs help us name the route?\u201d"], ["37 Ollie Marsh", "37-ollie-marsh", "61 \u00b7 street cleaner", "\u201cPlease leave enough room to sweep around the benches.\u201d"], ["38 Grace Pine", "38-grace-pine", "64 \u00b7 allotment holder", "\u201cCan a rain garden catch the water that pools by the kerb?\u201d"], ["39 Eva Bloom", "39-eva-bloom", "66 \u00b7 walking group organiser", "\u201cWe need a place for the back of the group to catch up.\u201d"], ["40 Leon Banks", "40-leon-banks", "71 \u00b7 retired engineer", "\u201cHow will a person with poor hearing know the crossing is ready?\u201d"], ["41 Mary Dove", "41-mary-dove", "77 \u00b7 grandparent", "\u201cCan we keep the path level where the paving changes?\u201d"], ["42 Rafi Star", "42-rafi-star", "84 \u00b7 retired cook", "\u201cI would use the route more often if I knew where to find a toilet.\u201d"]], site='finsburypark.london.citizen.fish', el=id=>document.getElementById(id)
+let current=0
+const portrait=i=>'https://'+site+'/assets/'+cast[i][1]+'/portrait.webp'
+function select(i){
+ current=i
+ const [title,slug,role,line]=cast[i], name=title.slice(3)
+ el('hero').src=portrait(i)
+ el('number').textContent=title.slice(0,2)+' / 42'
+ el('line').textContent=line
+ el('person').textContent=name
+ el('role').textContent=role
+ el('walk').textContent='Walk with '+name.split(' ')[0]+' →'
+ Array.from(el('faces').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+}
+cast.forEach(([title],i)=>{
+ const b=document.createElement('button'),img=new Image()
+ b.title=title.slice(3);b.setAttribute('aria-label',b.title);img.alt='';img.src=portrait(i)
+ b.append(img);b.onclick=()=>select(i);el('faces').append(b)
+})
+el('shuffle').onclick=()=>select((current+1+Math.floor(Math.random()*(cast.length-1)))%cast.length)
+el('walk').onclick=()=>{
+ const [title,slug]=cast[current]
+ if(parent===window) location.href='https://'+site+'/view/'+slug
+ else parent.postMessage({action:'doInternalLink',site,title},'*')
+}
+select(31)
+if(window.ResizeObserver)new ResizeObserver(()=>parent.postMessage({action:'resize',height:document.querySelector('main').offsetHeight},'*')).observe(document.querySelector('main'))
+</script></html>
