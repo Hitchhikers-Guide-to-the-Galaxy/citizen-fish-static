@@ -24,19 +24,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Re-snapshot citizen.fish
-        run: python3 scripts/snapshot.py site
-      - name: Commit changes if the wiki changed
+      - name: Refresh the classic FedWiki directory
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/snapshot.py --wiki wiki
+      - name: Commit source changes if the wiki changed
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A site
+          git add -A wiki
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update static snapshot from citizen.fish"
+            git commit -m "Update FedWiki source from citizen.fish"
             git push
           fi
+      - name: Assemble publishing artifact
+        run: |
+          if find wiki -name owner.json | grep -q .; then
+            echo "Refusing to publish owner.json" >&2
+            exit 1
+          fi
+          python3 scripts/publish.py site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

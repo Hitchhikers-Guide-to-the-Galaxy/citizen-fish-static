@@ -1,2 +1,5 @@
-site.tmp/
+/site/
+/site.tmp/
+/content/
+/.wiki-*/
 __pycache__/

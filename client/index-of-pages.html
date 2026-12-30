@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All pages · Citizen Fish</title><link rel="icon" href="/favicon.png">
+<style>body{font:19px/1.6 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem}ul{columns:3}@media(max-width:700px){ul{columns:1}}</style>
+</head><body><h1>All pages</h1><p><a href="/view/welcome-visitors">Citizen Fish</a></p><ul id="pages"></ul>
+<noscript><a href="/system/sitemap.json">Open the sitemap</a></noscript>
+<script>
+fetch('/system/sitemap.json').then(r=>r.json()).then(list=>{
+ list.sort((a,b)=>a.title.localeCompare(b.title));
+ for(const p of list){const li=document.createElement('li'),a=document.createElement('a');
+ a.href='/'+encodeURIComponent(p.slug)+'.html';a.textContent=p.title;li.appendChild(a);document.getElementById('pages').appendChild(li);}
+});
+<\/script></body></html>

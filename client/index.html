@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html class='no-js'>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizen Fish</title>
+<meta name="description" content="Citizen Fish is a read-only Federated Wiki mirror.">
+<link id="favicon" href="/favicon.png" rel="icon" type="image/png">
+<link href="/style/style.css" rel="stylesheet" type="text/css" media="screen">
+<link href="/theme/style.css" rel="stylesheet" type="text/css" media="screen">
+<link href="/style/print.css" rel="stylesheet" type="text/css" media="print">
+<link href="/js/jquery-ui/1.14.2/jquery-ui.min.css" rel="stylesheet" type="text/css">
+<script src="/js/jquery-4.0.0.js"><\/script>
+<script src="/js/jquery-migrate-4.0.2.js"><\/script>
+<script src="/js/jquery-ui/1.14.2/jquery-ui.min.js"><\/script>
+<script src="/js/jquery.ui.touch-punch.min.js"><\/script>
+<script src="/js/underscore-min.js"><\/script>
+<script src="/client.js"><\/script>
+</head>
+<body>
+<noscript><p>This Federated Wiki needs JavaScript. <a href="/system/sitemap.json">Open the sitemap</a>.</p></noscript>
+<section class="main"></section>
+<script>
+(function () {
+  var main = document.querySelector('section.main');
+  var parts = location.pathname.split('/').filter(Boolean);
+  function add(site, slug) {
+    if (!/^[a-zA-Z0-9_-]+$/.test(slug) || !/^[a-zA-Z0-9_.:-]+$/.test(site)) return;
+    var d = document.createElement('div');
+    d.className = 'page'; d.id = slug; d.tabIndex = -1;
+    if (site !== 'view' && site !== location.host) d.setAttribute('data-site', site);
+    d.innerHTML = '<div class="paper"></div>';
+    main.appendChild(d);
+  }
+  if (parts[0] === 'static') parts.shift();
+  if (parts.length === 0 || (parts.length === 1 && parts[0] === 'index.html')) add('view', 'welcome-visitors');
+  else if (parts.length === 1 && /\.html$/.test(parts[0])) add('view', parts[0].replace(/\.html$/, ''));
+  else for (var i = 0; i + 1 < parts.length; i += 2) add(parts[i], parts[i + 1]);
+})();
+<\/script>
+<footer>
+<div id="site-owner" class="footer-item">Read-only mirror of <a href="http://citizen.fish/">citizen.fish</a></div>
+<div id="security" class="footer-item"></div>
+<span class="searchbox" class="footer-item">&nbsp;<input class="search" name="search" type="text" placeholder="Search">&nbsp;<span class="pages"></span></span>
+<span class="neighborhood"></span>
+</footer>
+<script src="/fedwiki-flag.js"><\/script>
+<script>
+document.addEventListener('dragstart', function (e) {
+  var a = e.target.closest && e.target.closest('.page h1 a, .page .header h1 a');
+  if (!a || !a.querySelector('img.favicon') || !e.dataTransfer) return;
+  var page = a.closest('.page');
+  var slug = page.id;
+  var site = a.getAttribute('target') || location.host;
+  var origin = site === location.host ? location.origin : 'https://' + site;
+  var path = slug === 'welcome-visitors' ? 'view/welcome-visitors' : 'view/welcome-visitors/view/' + slug;
+  var wiki = origin + '/' + path;
+  e.dataTransfer.setData('text/uri-list', [wiki, origin + '/' + slug + '.json', origin + '/' + slug + '.html'].join('\r\n'));
+  e.dataTransfer.setData('text/plain', wiki);
+});
+var isAuthenticated = false;
+var isClaimed = true;
+var isOwner = false;
+var ownerName = '';
+var seedNeighbors = '';
+var user = '';
+wiki.security(user);
+<\/script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/pages/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/([a-zA-Z0-9_-]+)\\.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/view/welcome-visitors",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.png",
+      "destination": "/status/favicon.png"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/status/favicon.png"
+    },
+    {
+      "source": "/system/sitemap.json",
+      "destination": "/status/sitemap.json"
+    },
+    {
+      "source": "/system/site-index.json",
+      "destination": "/status/site-index.json"
+    },
+    {
+      "source": "/([a-zA-Z0-9_-]+)\\.json",
+      "destination": "/pages/$1"
+    },
+    {
+      "source": "/([a-zA-Z0-9_-]+)\\.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dialog/",
+      "destination": "/dialog/index.html"
+    },
+    {
+      "source": "/([a-zA-Z0-9_.:-]+)/([a-zA-Z0-9_-]+)/:rest*",
+      "destination": "/index.html"
+    }
+  ]
+}
